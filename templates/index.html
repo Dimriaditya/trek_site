@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Himalaya Trek Booking</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+
+<body>
+
+<header>
+    <h1>🏔️ Himalaya Trek Company</h1>
+    <p>Book your adventure in the mountains</p>
+</header>
+
+<div class="box">
+    <h2>Book Your Trek</h2>
+
+    <form action="/book" method="POST">
+        <input type="text" name="name" placeholder="Your Name" required>
+        <input type="text" name="trek" placeholder="Trek Name (e.g. Kedarkantha)" required>
+        <input type="number" name="days" placeholder="Days" required>
+
+        <button type="submit">Book Now</button>
+    </form>
+</div>
+
+</body>
+</html>
+
