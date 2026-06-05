@@ -40,17 +40,29 @@ def book():
     <p>Message: {message}</p>
     """
 
-if __name__ == "__main__":
-    app.run(host="0.0.0.0", port=5000, debug=True)
- @app.route("/admin")
+@app.route("/admin")
 def admin():
     conn = sqlite3.connect("bookings.db")
     cursor = conn.cursor()
 
     cursor.execute("SELECT * FROM bookings")
     data = cursor.fetchall()
-
     conn.close()
+
+    rows = ""
+    for r in data:
+        rows += f"""
+        <tr>
+            <td>{r[0]}</td>
+            <td>{r[1]}</td>
+            <td>{r[2]}</td>
+            <td>{r[3]}</td>
+            <td>{r[4]}</td>
+            <td>{r[5]}</td>
+            <td>{r[6]}</td>
+            <td>{r[7]}</td>
+        </tr>
+        """
 
     return f"""
     <h1>Admin Panel 📊</h1>
@@ -65,17 +77,10 @@ def admin():
             <th>Days</th>
             <th>Message</th>
         </tr>
-        {''.join([f'''
-        <tr>
-            <td>{row[0]}</td>
-            <td>{row[1]}</td>
-            <td>{row[2]}</td>
-            <td>{row[3]}</td>
-            <td>{row[4]}</td>
-            <td>{row[5]}</td>
-            <td>{row[6]}</td>
-            <td>{row[7]}</td>
-        </tr>
-        ''' for row in data])}
+        {rows}
     </table>
     """
+
+if __name__ == "__main__":
+    app.run(host="0.0.0.0", port=5000, debug=True)
+
