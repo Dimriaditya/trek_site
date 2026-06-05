@@ -1,44 +1,99 @@
 <!DOCTYPE html>
 <html>
 <head>
-    <title>Himalaya Trek Booking</title>
-    <link rel="stylesheet" href="/static/style.css">
+    <title>Mountain Explorer</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial;
+            background: #f5f5f5;
+        }
+
+        /* Navbar */
+        .nav {
+            background: #111;
+            color: white;
+            padding: 15px;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        /* Hero */
+        .hero {
+            background: url('https://images.unsplash.com/photo-1506905925346-21bda4d32df4');
+            background-size: cover;
+            height: 60vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 40px;
+            font-weight: bold;
+        }
+
+        /* Cards */
+        .container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            margin-top: 20px;
+        }
+
+        .card {
+            background: white;
+            width: 300px;
+            margin: 10px;
+            padding: 15px;
+            border-radius: 10px;
+            box-shadow: 0px 0px 10px #ccc;
+        }
+
+        .card button {
+            background: black;
+            color: white;
+            padding: 10px;
+            border: none;
+            width: 100%;
+        }
+    </style>
 </head>
 
 <body>
 
-<header>
-    <h1>🏔️ Himalaya Trek Company</h1>
-    <p>Book your adventure in the mountains</p>
-</header>
+<div class="nav">
+    <div>🏔 Mountain Explorer</div>
+    <div><a href="/admin" style="color:white">Admin</a></div>
+</div>
 
-<div class="box">
-    <h2>Book Your Trek</h2>
+<div class="hero">
+    Explore Himalayas
+</div>
 
-    <form action="/book" method="POST">
+<div class="container">
 
-    <input type="text" name="name"
-           placeholder="Full Name" required>
+    <div class="card">
+        <h3>Kedarkantha Trek</h3>
+        <p>5 Days | Easy</p>
+        <button>Book Now</button>
+    </div>
 
-    <input type="email" name="email"
-           placeholder="Email Address" required>
+    <div class="card">
+        <h3>Valley of Flowers</h3>
+        <p>6 Days | Medium</p>
+        <button>Book Now</button>
+    </div>
 
-    <input type="tel" name="phone"
-           placeholder="Phone Number" required>
+    <div class="card">
+        <h3>Har Ki Dun</h3>
+        <p>7 Days | Medium</p>
+        <button>Book Now</button>
+    </div>
 
-    <input type="text" name="trek"
-           placeholder="Trek Name" required>
+</div>
 
-    <input type="number" name="people"
-           placeholder="Number of People" required>
-
-    <input type="number" name="days"
-           placeholder="Days" required>
-
-    <textarea name="message"
-              placeholder="Any special requirements?"></textarea>
-
-    <button type="submit">Book Now</button>
-
-</form>
-
+</body>
+</html>
+ <meta name="description" content="Book Himalayan treks online - Kedarkantha, Valley of Flowers, Har Ki Dun">
+<meta name="keywords" content="trek booking, himalaya trek, kedarkantha trek">
