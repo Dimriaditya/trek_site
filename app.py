@@ -42,3 +42,40 @@ def book():
 
 if __name__ == "__main__":
     app.run(host="0.0.0.0", port=5000, debug=True)
+ @app.route("/admin")
+def admin():
+    conn = sqlite3.connect("bookings.db")
+    cursor = conn.cursor()
+
+    cursor.execute("SELECT * FROM bookings")
+    data = cursor.fetchall()
+
+    conn.close()
+
+    return f"""
+    <h1>Admin Panel 📊</h1>
+    <table border="1" cellpadding="10">
+        <tr>
+            <th>ID</th>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Phone</th>
+            <th>Trek</th>
+            <th>People</th>
+            <th>Days</th>
+            <th>Message</th>
+        </tr>
+        {''.join([f'''
+        <tr>
+            <td>{row[0]}</td>
+            <td>{row[1]}</td>
+            <td>{row[2]}</td>
+            <td>{row[3]}</td>
+            <td>{row[4]}</td>
+            <td>{row[5]}</td>
+            <td>{row[6]}</td>
+            <td>{row[7]}</td>
+        </tr>
+        ''' for row in data])}
+    </table>
+    """
