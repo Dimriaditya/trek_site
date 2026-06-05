@@ -16,14 +16,29 @@
     <h2>Book Your Trek</h2>
 
     <form action="/book" method="POST">
-        <input type="text" name="name" placeholder="Your Name" required>
-        <input type="text" name="trek" placeholder="Trek Name (e.g. Kedarkantha)" required>
-        <input type="number" name="days" placeholder="Days" required>
 
-        <button type="submit">Book Now</button>
-    </form>
-</div>
+    <input type="text" name="name"
+           placeholder="Full Name" required>
 
-</body>
-</html>
+    <input type="email" name="email"
+           placeholder="Email Address" required>
+
+    <input type="tel" name="phone"
+           placeholder="Phone Number" required>
+
+    <input type="text" name="trek"
+           placeholder="Trek Name" required>
+
+    <input type="number" name="people"
+           placeholder="Number of People" required>
+
+    <input type="number" name="days"
+           placeholder="Days" required>
+
+    <textarea name="message"
+              placeholder="Any special requirements?"></textarea>
+
+    <button type="submit">Book Now</button>
+
+</form>
 
