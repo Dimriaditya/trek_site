@@ -3,10 +3,13 @@ import sqlite3
 
 app = Flask(__name__)
 
+# HOME PAGE
 @app.route("/")
 def home():
     return render_template("index.html")
 
+
+# BOOKING PAGE (FORM SUBMIT)
 @app.route("/book", methods=["POST"])
 def book():
     name = request.form["name"]
@@ -21,25 +24,27 @@ def book():
     cursor = conn.cursor()
 
     cursor.execute("""
-    INSERT INTO bookings
-    (name, email, phone, trek, people, days, message)
-    VALUES (?, ?, ?, ?, ?, ?, ?)
+        INSERT INTO bookings (name, email, phone, trek, people, days, message)
+        VALUES (?, ?, ?, ?, ?, ?, ?)
     """, (name, email, phone, trek, people, days, message))
 
     conn.commit()
     conn.close()
 
     return f"""
-    <h1>Booking Received ✅</h1>
-    <p>Thank you, {name}!</p>
+    <h1>Booking Confirmed ✅</h1>
+    <p>Name: {name}</p>
     <p>Trek: {trek}</p>
     <p>People: {people}</p>
     <p>Days: {days}</p>
     <p>Phone: {phone}</p>
     <p>Email: {email}</p>
-    <p>Message: {message}</p>
+
+    <a href="/">Go Back</a>
     """
 
+
+# ADMIN PANEL
 @app.route("/admin")
 def admin():
     conn = sqlite3.connect("bookings.db")
@@ -66,6 +71,8 @@ def admin():
 
     return f"""
     <h1>Admin Panel 📊</h1>
+    <h3>Total Bookings: {len(data)}</h3>
+
     <table border="1" cellpadding="10">
         <tr>
             <th>ID</th>
@@ -80,6 +87,7 @@ def admin():
         {rows}
     </table>
     """
+
 
 if __name__ == "__main__":
     app.run(host="0.0.0.0", port=5000, debug=True)

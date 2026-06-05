@@ -1,7 +1,6 @@
 import sqlite3
 
 conn = sqlite3.connect("bookings.db")
-
 cursor = conn.cursor()
 
 cursor.execute("""
@@ -20,4 +19,5 @@ CREATE TABLE IF NOT EXISTS bookings (
 conn.commit()
 conn.close()
 
-print("Database created successfully!")
+print("Database Ready ✅")
+
